@@ -99,7 +99,7 @@ export default function AnalyticsPage() {
       <Card>
         <CardHeader>
           <CardTitle>월별 방문 현황</CardTitle>
-          <CardDescription>2024년 1월 ~ 6월</CardDescription>
+          <CardDescription>{new Date().getFullYear()}년 1월 ~ 6월</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">

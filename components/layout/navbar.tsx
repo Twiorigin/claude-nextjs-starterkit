@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
@@ -11,9 +12,14 @@ import { NAV_ITEMS, SITE_CONFIG } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
 export function Navbar() {
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const { setTheme, resolvedTheme } = useTheme();
   const { value: mobileOpen, toggle: toggleMobile, setFalse: closeMobile, setValue: setMobileOpen } = useBoolean(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
@@ -58,10 +64,10 @@ export function Navbar() {
         {/* 우측: 테마토글 + 모바일 메뉴 */}
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="테마 전환">
-            {resolvedTheme === 'dark' ? (
-              <Sun className="size-4" />
+            {mounted ? (
+              resolvedTheme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />
             ) : (
-              <Moon className="size-4" />
+              <div className="size-4" />
             )}
           </Button>
 

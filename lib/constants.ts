@@ -7,6 +7,8 @@ import {
   Shield,
   Rocket,
   Heart,
+  Package,
+  Moon,
 } from 'lucide-react';
 import type { NavItem, SidebarItem, FeatureItem, StatsCardItem } from './types';
 
@@ -56,12 +58,12 @@ export const FEATURES: FeatureItem[] = [
   {
     title: 'Next.js 16',
     description: '최신 App Router와 React Server Components를 활용한 빠른 개발',
-    icon: Zap,
+    icon: Rocket,
   },
   {
     title: 'React 19',
     description: '최신 React 기능과 최적화된 성능',
-    icon: Rocket,
+    icon: Zap,
   },
   {
     title: 'TypeScript',
@@ -76,12 +78,12 @@ export const FEATURES: FeatureItem[] = [
   {
     title: 'ShadcnUI v4',
     description: 'Radix Nova 스타일의 아름다운 UI 컴포넌트',
-    icon: Rocket,
+    icon: Package,
   },
   {
     title: '다크모드 지원',
     description: 'next-themes로 간편한 라이트/다크 모드 전환',
-    icon: Zap,
+    icon: Moon,
   },
 ];
 

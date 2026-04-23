@@ -82,9 +82,9 @@ export default function ProfilePage() {
               { action: '로그인', location: 'Seoul, KR', time: '방금 전', device: 'Chrome / Windows' },
               { action: '설정 변경', location: 'Seoul, KR', time: '2시간 전', device: 'Chrome / Windows' },
               { action: '로그인', location: 'Seoul, KR', time: '어제', device: 'Safari / iPhone' },
-            ].map((activity, i) => (
+            ].map((activity) => (
               <div
-                key={i}
+                key={`${activity.action}-${activity.time}`}
                 className="flex items-center justify-between py-2 border-b border-border last:border-0"
               >
                 <div>

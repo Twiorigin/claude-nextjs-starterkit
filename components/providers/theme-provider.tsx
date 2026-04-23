@@ -2,6 +2,7 @@
 
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 import type React from 'react';
+import { THEME_STORAGE_KEY } from '@/lib/constants';
 
 interface ThemeProviderProps {
   children: React.ReactNode;
@@ -18,7 +19,7 @@ export function ThemeProvider({
   defaultTheme = 'system',
   enableSystem = true,
   disableTransitionOnChange = true,
-  storageKey = 'theme',
+  storageKey = THEME_STORAGE_KEY,
 }: ThemeProviderProps) {
   return (
     <NextThemesProvider
