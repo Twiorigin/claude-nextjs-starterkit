@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
-  "name": "claude-nextjs-starterkit",
-=======
   "name": "claude-nextjs-starters",
->>>>>>> c455ab1 (Initial commit from Create Next App)
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,35 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "@radix-ui/react-slot": "^1.1.0",
-    "@radix-ui/react-separator": "^1.1.0",
-    "class-variance-authority": "^0.7.0",
-    "clsx": "^2.1.0",
-    "lucide-react": "latest",
-    "next-themes": "^0.3.0",
-    "tailwind-merge": "^2.3.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20.0.0",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "@tailwindcss/postcss": "^4.0.0",
-    "tailwindcss": "^4.0.0",
-    "postcss": "^8.0.0",
-    "typescript": "^5.0.0",
-    "eslint": "^9.0.0",
-    "@eslint/eslintrc": "^3.0.0"
-=======
-=======
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
->>>>>>> f291810 (components.json 파일 추가 및 패키지 의존성 업데이트: class-variance-authority, clsx, lucide-react, tailwind-merge, tw-animate-css 추가, globals.css 파일에서 CSS 변수 및 스타일 수정, utils.ts 파일 추가로 클래스 병합 기능 구현.)
     "next": "16.2.4",
     "next-themes": "^0.4.6",
     "radix-ui": "^1.4.3",
@@ -64,6 +34,5 @@
     "eslint-config-next": "16.2.4",
     "tailwindcss": "^4",
     "typescript": "^5"
->>>>>>> c455ab1 (Initial commit from Create Next App)
   }
 }
