@@ -1,11 +1,17 @@
 {
   "permissions": {
     "allow": [
+<<<<<<< HEAD
       "WebFetch(domain:ui.shadcn.com)",
       "Bash(npm install *)",
       "Bash(npm run *)",
       "Bash(curl -s http://localhost:3000)",
       "Bash(pkill -f \"next dev\")"
+=======
+      "Bash(npm install *)",
+      "Bash(npx shadcn *)",
+      "Bash(npm run *)"
+>>>>>>> ba2d01b (Modify Startkit Web page)
     ]
   }
 }
