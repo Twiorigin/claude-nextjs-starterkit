@@ -1,13 +1,14 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Bell, LogOut, Settings, User, CheckCheck, Info, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { useBoolean } from 'usehooks-ts';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
+import { useMemo, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { Bell, LogOut, Settings, User, CheckCheck, Info, AlertCircle, CheckCircle2 } from 'lucide-react'
+import { useBoolean } from 'usehooks-ts'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Separator } from '@/components/ui/separator'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,7 +17,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from '@/components/ui/dropdown-menu'
 import {
   Sheet,
   SheetContent,
@@ -24,9 +25,9 @@ import {
   SheetTitle,
   SheetDescription,
   SheetTrigger,
-} from '@/components/ui/sheet';
+} from '@/components/ui/sheet'
 
-const NOTIFICATIONS = [
+const INITIAL_NOTIFICATIONS = [
   {
     id: 1,
     type: 'info' as const,
@@ -73,18 +74,25 @@ const NOTIFICATION_ICON = {
   info: <Info className="size-4 text-blue-500 shrink-0" />,
   success: <CheckCircle2 className="size-4 text-green-500 shrink-0" />,
   warning: <AlertCircle className="size-4 text-amber-500 shrink-0" />,
-};
+}
 
 interface DashboardHeaderProps {
-  title?: string;
-  description?: string;
+  title?: string
+  description?: string
 }
 
 export function DashboardHeader({ title = '대시보드', description = '환영합니다' }: DashboardHeaderProps) {
-  const router = useRouter();
-  const { value: sheetOpen, setTrue: openSheet, setFalse: closeSheet } = useBoolean(false);
+  const router = useRouter()
+  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS)
+  const { value: sheetOpen, setTrue: openSheet, setFalse: closeSheet } = useBoolean(false)
 
-  const unreadCount = NOTIFICATIONS.filter((n) => !n.read).length;
+  const unreadCount = useMemo(() => notifications.filter((n) => !n.read).length, [notifications])
+
+  const markAllAsRead = () =>
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
+
+  const markAsRead = (id: number) =>
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))
 
   return (
     <div className="flex items-center justify-between border-b border-border bg-background px-6 py-4 shrink-0">
@@ -110,7 +118,13 @@ export function DashboardHeader({ title = '대시보드', description = '환영�
             <SheetHeader className="px-5 py-4 border-b border-border">
               <div className="flex items-center justify-between">
                 <SheetTitle>알림</SheetTitle>
-                <Button variant="ghost" size="sm" className="gap-1 text-xs text-muted-foreground h-7">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="gap-1 text-xs text-muted-foreground h-7"
+                  onClick={markAllAsRead}
+                  disabled={unreadCount === 0}
+                >
                   <CheckCheck className="size-3" />
                   모두 읽음
                 </Button>
@@ -119,17 +133,20 @@ export function DashboardHeader({ title = '대시보드', description = '환영�
             </SheetHeader>
 
             <div className="overflow-y-auto h-full pb-20">
-              {NOTIFICATIONS.map((notification, index) => (
+              {notifications.map((notification, index) => (
                 <div key={notification.id}>
                   <div
                     className={`flex gap-3 px-5 py-4 hover:bg-muted/50 transition-colors cursor-pointer ${
                       !notification.read ? 'bg-blue-50/50 dark:bg-blue-950/20' : ''
                     }`}
+                    onClick={() => markAsRead(notification.id)}
                   >
                     <div className="mt-0.5">{NOTIFICATION_ICON[notification.type]}</div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <p className={`text-sm font-medium leading-tight ${!notification.read ? 'text-foreground' : 'text-muted-foreground'}`}>
+                        <p
+                          className={`text-sm font-medium leading-tight ${!notification.read ? 'text-foreground' : 'text-muted-foreground'}`}
+                        >
                           {notification.title}
                         </p>
                         {!notification.read && (
@@ -142,7 +159,7 @@ export function DashboardHeader({ title = '대시보드', description = '환영�
                       <p className="text-[11px] text-muted-foreground/70 mt-1.5">{notification.time}</p>
                     </div>
                   </div>
-                  {index < NOTIFICATIONS.length - 1 && <Separator />}
+                  {index < notifications.length - 1 && <Separator />}
                 </div>
               ))}
             </div>

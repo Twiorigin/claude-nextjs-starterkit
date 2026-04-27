@@ -8,5 +8,9 @@
       "Bash(curl -s http://localhost:3000)",
       "Bash(pkill -f \"next dev\")"
     ]
-  }
+  },
+  "enabledMcpjsonServers": [
+    "playwright"
+  ],
+  "enableAllProjectMcpServers": true
 }

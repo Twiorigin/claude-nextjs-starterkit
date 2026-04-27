@@ -1,25 +1,21 @@
-'use client';
+'use client'
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useTheme } from 'next-themes';
-import { useBoolean } from 'usehooks-ts';
-import { Menu, X, Sun, Moon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
-import { NAV_ITEMS, SITE_CONFIG } from '@/lib/constants';
-import { cn } from '@/lib/utils';
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useTheme } from 'next-themes'
+import { useBoolean } from 'usehooks-ts'
+import { Menu, X, Sun, Moon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet'
+import { NAV_ITEMS, SITE_CONFIG } from '@/lib/constants'
+import { cn } from '@/lib/utils'
+import { useMounted } from '@/hooks/use-mounted'
 
 export function Navbar() {
-  const [mounted, setMounted] = useState(false);
-  const pathname = usePathname();
-  const { setTheme, resolvedTheme } = useTheme();
-  const { value: mobileOpen, toggle: toggleMobile, setFalse: closeMobile, setValue: setMobileOpen } = useBoolean(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted()
+  const pathname = usePathname()
+  const { setTheme, resolvedTheme } = useTheme()
+  const { value: mobileOpen, toggle: toggleMobile, setFalse: closeMobile, setValue: setMobileOpen } = useBoolean(false)
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');

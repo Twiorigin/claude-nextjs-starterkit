@@ -1,17 +1,33 @@
-import type { Metadata } from 'next';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
+'use client'
 
-export const metadata: Metadata = {
-  title: '프로필',
-};
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { toast } from 'sonner'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
+import { profileSchema, type ProfileFormData } from '@/lib/schemas'
 
 export default function ProfilePage() {
+  const [isPending, setIsPending] = useState(false)
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ProfileFormData>({
+    resolver: zodResolver(profileSchema),
+    defaultValues: {
+      name: '사용자',
+      username: '@user',
+      email: 'user@example.com',
+      bio: '',
+    },
+  })
   return (
     <div className="space-y-8 p-6 max-w-2xl">
       <div>
@@ -48,25 +64,73 @@ export default function ProfilePage() {
           <CardDescription>프로필 정보를 수정합니다</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="first-name">이름</Label>
-              <Input id="first-name" defaultValue="사용자" />
+          <form
+            onSubmit={handleSubmit(async (data) => {
+              try {
+                setIsPending(true)
+                // 더미: 실제 프로젝트에서는 API 호출로 교체
+                await new Promise((resolve) => setTimeout(resolve, 1000))
+                toast.success('프로필이 저장되었습니다')
+              } catch (error) {
+                toast.error('저장에 실패했습니다')
+              } finally {
+                setIsPending(false)
+              }
+            })}
+            className="space-y-4"
+          >
+            <div className="grid grid-cols-2 gap-4">
+              <div className="grid gap-2">
+                <Label htmlFor="name">이름</Label>
+                <Input
+                  id="name"
+                  {...register('name')}
+                  disabled={isPending}
+                />
+                {errors.name && (
+                  <p className="text-xs text-destructive">{errors.name.message}</p>
+                )}
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="username">사용자명</Label>
+                <Input
+                  id="username"
+                  {...register('username')}
+                  disabled={isPending}
+                />
+                {errors.username && (
+                  <p className="text-xs text-destructive">{errors.username.message}</p>
+                )}
+              </div>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="username">사용자명</Label>
-              <Input id="username" defaultValue="@user" />
+              <Label htmlFor="email">이메일</Label>
+              <Input
+                id="email"
+                type="email"
+                {...register('email')}
+                disabled={isPending}
+              />
+              {errors.email && (
+                <p className="text-xs text-destructive">{errors.email.message}</p>
+              )}
             </div>
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="profile-email">이메일</Label>
-            <Input id="profile-email" type="email" defaultValue="user@example.com" />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="profile-bio">소개</Label>
-            <Input id="profile-bio" placeholder="자신을 소개해 주세요" />
-          </div>
-          <Button type="button">변경사항 저장</Button>
+            <div className="grid gap-2">
+              <Label htmlFor="bio">소개</Label>
+              <Input
+                id="bio"
+                placeholder="자신을 소개해 주세요"
+                {...register('bio')}
+                disabled={isPending}
+              />
+              {errors.bio && (
+                <p className="text-xs text-destructive">{errors.bio.message}</p>
+              )}
+            </div>
+            <Button type="submit" disabled={isPending}>
+              {isPending ? '저장 중...' : '변경사항 저장'}
+            </Button>
+          </form>
         </CardContent>
       </Card>
 
